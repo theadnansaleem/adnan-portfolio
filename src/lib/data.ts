@@ -1,6 +1,6 @@
 import type { Job, Project, SkillCategory, Stat, Credential } from '@/types';
 
-// Mirrors the CV (cv-master.json). Change the CV first, then this file.
+// Mirrors the CV (public/Adnan-Saleem-Resume.pdf, December 2026). Change the CV first, then this file.
 
 export const profile = {
     name: "M. Adnan Saleem",
@@ -21,9 +21,9 @@ export const profile = {
     booking: "https://calendly.com/heyadnansaleem/30min",
     // The CV summary, split into paragraphs; only the name was added to the opening sentence.
     summary: [
-        "M. Adnan Saleem is a senior full-stack software engineer with seven years of enterprise application and frontend development experience. Builds frontends in React, Next.js, and Angular with TypeScript, and backends in Node.js, C#, .NET 6/8, and ASP.NET Core, delivering scalable, secure production platforms for government, fintech, and cybersecurity clients.",
-        "Rearchitected a monolithic frontend into micro frontends with Module Federation, cutting release cycle time by about 40%, and designed .NET domain layers with Entity Framework Core, DDD, and CQRS. Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103), building generative and agentic AI solutions on Microsoft Foundry.",
-        "Leads code reviews and mentors engineers in Agile/Scrum teams; five years fully remote with US, UK, and German teams.",
+        "M. Adnan Saleem is a senior full-stack software engineer with 8+ years of enterprise experience, including 8 years on Amazon Web Services (AWS). Builds React, Next.js, and Angular frontends in TypeScript and Node.js, C#, .NET 6/8, and ASP.NET Core backends for government, fintech, and cybersecurity clients.",
+        "Rearchitected a monolith into micro frontends (Module Federation), cutting release cycles by ~40%, and designed .NET domain layers with Entity Framework Core, DDD, and CQRS. Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103), building generative and agentic AI on Microsoft Foundry.",
+        "Leads code reviews and mentors engineers; five years fully remote with US, UK, and German teams.",
     ],
 };
 
@@ -158,18 +158,6 @@ export const projects: Project[] = [
         id: 4,
         number: "04",
         featured: false,
-        title: "Volopa Financial Services",
-        description: "Multi-currency payments and card management platform serving customers across 180+ countries, covering global transfers, transaction tracking, KYC, and employee expense management.",
-        tags: ["React", "TypeScript", "Zustand", "Ant Design", "Node.js", "PHP"],
-        gradient: "linear-gradient(135deg, #0f1f0a 0%, #1a3311 50%, #0a1a08 100%)",
-        href: "https://volopa.com",
-        image: "/projects/volopa-blurred.png",
-        caseStudy: "volopa-react-performance"
-    },
-    {
-        id: 5,
-        number: "05",
-        featured: false,
         title: "Norstella Pharma Solutions Platform",
         description: "Web platform for Norstella, a group of pharmaceutical solutions providers.",
         tags: ["React", "Angular", "JavaScript", "Bootstrap", "Zustand", "Server-Side Rendering (SSR)"],
@@ -178,8 +166,8 @@ export const projects: Project[] = [
         image: "/projects/norstella.png"
     },
     {
-        id: 6,
-        number: "06",
+        id: 5,
+        number: "05",
         featured: false,
         title: "Eclipse AI",
         description: "Generative AI voice-of-customer analytics platform; worked on the React frontend with Redux Toolkit (2023).",
@@ -188,51 +176,6 @@ export const projects: Project[] = [
         href: "https://eclipse-ai.com",
         image: "/projects/eclipse.png"
     },
-    {
-        id: 7,
-        number: "07",
-        featured: false,
-        title: "Codex: Cybersecurity Platform",
-        description: "Digital thread assessment tool mapping components, protocols, and software across vehicle stacks with 60M+ lines of code to automatically surface attack vectors, remediations, and penetration test data.",
-        tags: ["React", "TypeScript", "C#", "Blazor Server", ".NET"],
-        gradient: "linear-gradient(135deg, #0a1020 0%, #0d2045 50%, #060c1a 100%)",
-        href: "https://primary-target.com/",
-        image: "/projects/codex.png",
-        caseStudy: "codex-vehicle-cybersecurity-platform"
-    },
-    {
-        id: 8,
-        number: "08",
-        featured: false,
-        title: "National Compliance Management System",
-        description: "Comprehensive compliance management platform for US oil and gas operators, encompassing policies, procedures, and practices to meet legal, regulatory, and ethical standards with non-compliance risk mitigation.",
-        tags: ["Angular", ".NET", "Bootstrap", "RxJS"],
-        gradient: "linear-gradient(135deg, #1a0a1f 0%, #2d1145 50%, #110820 100%)",
-        href: "https://www.nationalcompliance.com/",
-        image: "/projects/ncms.png"
-    },
-    {
-        id: 9,
-        number: "09",
-        featured: false,
-        title: "TopTech TMS",
-        description: "Terminal Management System for a US-based oil and gas company, handling the full operational workflow of fuel terminal logistics including truck management, scheduling, and compliance tracking.",
-        tags: ["React", ".NET", "PostgreSQL", "Redux"],
-        gradient: "linear-gradient(135deg, #0f1f0a 0%, #1a3311 50%, #0a1a08 100%)",
-        href: "https://toptech.com",
-        image: "/projects/toptech.png"
-    },
-    {
-        id: 10,
-        number: "10",
-        featured: false,
-        title: "VMA Advisor: BG Products",
-        description: "Platform for BG Products, Inc. which manufactures and distributes professional-use additives, cleaners, specialty lubricants, and precision tools used to service vehicles in countries worldwide.",
-        tags: ["React", "Node.js", "TypeScript", "Material UI"],
-        gradient: "linear-gradient(135deg, #0a1020 0%, #0d2045 50%, #060c1a 100%)",
-        href: "https://bgprod.com/",
-        image: "/projects/bgproducts.png"
-    }
 ];
 
 export const skills: SkillCategory[] = [
@@ -254,7 +197,7 @@ export const skills: SkillCategory[] = [
     },
     {
         category: "Cloud & DevOps",
-        tags: ["Amazon Web Services (AWS)", "EC2", "S3", "Lambda", "Microsoft Azure (Azure App Service, Azure Functions, Azure OpenAI, Microsoft Foundry)", "Azure DevOps", "Jenkins", "CI/CD (Continuous Integration / Continuous Deployment)", "GitHub Actions", "GitLab CI/CD", "Containerization (Docker, Kubernetes)", "Terraform (Infrastructure as Code)", "Google Cloud Platform", "Vite", "Webpack", "Git / GitFlow"]
+        tags: ["Amazon Web Services (AWS, 8 years)", "EC2", "S3", "Lambda", "Microsoft Azure (Azure App Service, Azure Functions, Azure OpenAI, Microsoft Foundry)", "Azure DevOps", "Jenkins", "CI/CD (Continuous Integration / Continuous Deployment)", "GitHub Actions", "GitLab CI/CD", "Containerization (Docker, Kubernetes)", "Terraform (Infrastructure as Code)", "Google Cloud Platform", "Vite", "Webpack", "Git / GitFlow"]
     },
     {
         category: "UI, Mobile & Accessibility",
@@ -291,7 +234,7 @@ export const certifications: Credential[] = [
     {
         title: "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
         issuer: "Microsoft",
-        detail: "Issued by Microsoft in October 2026. AI-103 is the successor to AI-102 (Azure AI Engineer Associate), which retired in June 2026.",
+        detail: "Issued by Microsoft, Oct 2026; successor to AI-102 (Azure AI Engineer Associate, retired Jun 2026).",
         validates: ["Microsoft Foundry", "Azure OpenAI", "Agents with function calling and multi-agent orchestration", "RAG with Azure AI Search", "Azure AI Content Safety", "Azure AI Vision", "Azure AI Document Intelligence", "Azure AI Language and Speech"],
         image: "/certs/microsoft-ai-apps-agents.png",
         imageDark: "/certs/microsoft-ai-apps-agents-plain-dark.jpg",
@@ -334,24 +277,11 @@ export const certifications: Credential[] = [
         href: "https://www.credly.com/badges/9ac940fc-1dd9-4b30-98db-bb35e64f1e5f"
     },
     {
-        title: "Cisco: Introduction to Cybersecurity",
-        issuer: "Cisco",
-        image: "/certs/cisco-cybersecurity.png",
-        meta: "Sep 2026",
-        href: "https://www.credly.com/badges/82b24207-0c45-4910-970f-9cebc99da8d8/public_url"
-    },
-    {
         title: "Certified Cybersecurity Educator Professional (CCEP)",
         issuer: "Red Team Leaders",
         image: "/certs/ccep.png",
         meta: "Dec 2025",
         href: "https://courses.redteamleaders.com/exam-completion/4b6458728d78b339"
-    },
-    {
-        title: "Microsoft: Student SOC Program Foundations",
-        issuer: "Microsoft",
-        image: "/certs/microsoft-soc.png",
-        meta: "Dec 2025"
     },
     {
         title: "HP LIFE: Data Science & Analytics",
@@ -360,31 +290,6 @@ export const certifications: Credential[] = [
         meta: "Nov 2025",
         href: "https://www.life-global.org/certificate/cf5a824e-9321-4809-a5ce-f7a370c78b9c"
     },
-    {
-        title: "Oxford ELLT: English Language Level Test (CEFR C1)",
-        issuer: "Oxford International",
-        image: "/certs/oxford-ellt.jpg",
-        meta: "Jun 2025"
-    },
-    {
-        title: "LanguageCert: ESOL International B2 (Listening, Reading, Writing)",
-        issuer: "LanguageCert",
-        image: "/certs/languagecert-lrw.jpg",
-        meta: "May 2025"
-    },
-    {
-        title: "LanguageCert: ESOL International B2 (Speaking)",
-        issuer: "LanguageCert",
-        image: "/certs/languagecert-speaking.jpg",
-        meta: "May 2025"
-    },
-    {
-        title: "Scrimba: Frontend Career Path",
-        issuer: "Scrimba",
-        image: "/certs/scrimba.png",
-        href: "https://scrimba.com/certificate/ubwr65ce/gfrontend",
-        meta: "Mar 2018"
-    }
 ];
 
 export const marqueeItems: string[] = [
@@ -395,8 +300,8 @@ export const marqueeItems: string[] = [
 ];
 
 export const stats: Stat[] = [
-    { number: "7", label: "Years of Experience" },
+    { number: "8+", label: "Years of Experience" },
     { number: "5", label: "Years Fully Remote" },
     { number: "10+", label: "Government Entities Served" },
-    { number: "27", label: "Junior Developers Mentored" }
+    { number: "7", label: "Junior Developers Mentored" }
 ];

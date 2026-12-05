@@ -17,10 +17,8 @@ const LOGOS: Record<number, { src: string; shape?: 'full' | 'wide' }> = {
 // Project screenshots shown on a role's card, by job id and project title
 const SHOTS: Record<number, string[]> = {
   1: ['Hayya Qatar eVisa & Event Access Platform', 'Qatar Events Platform (QEP)', 'Road to Qatar'],
-  2: ['Volopa Financial Services'],
   3: ['Norstella Pharma Solutions Platform'],
-  4: ['Codex: Cybersecurity Platform', 'Eclipse AI'],
-  6: ['National Compliance Management System', 'TopTech TMS', 'VMA Advisor: BG Products'],
+  4: ['Eclipse AI'],
 };
 const shotsFor = (jobId: number) => projects.filter((project) => SHOTS[jobId]?.includes(project.title));
 
