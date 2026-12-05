@@ -7,6 +7,17 @@ The version lives in `package.json` and in git tags (`v2.0.0`); it is not shown 
 Release with `npm version patch`, `npm version minor` or `npm version major`.
 That bumps `package.json`, commits, and tags in one step.
 
+## 2.30.1 - 2026-12-05
+
+### Changed
+- The site mirrors the December 2026 CV: the downloadable resume is replaced, the summary matches it word for word, experience reads 8+ years (English and Arabic), the AWS skill reads 8 years, and mentoring reads 7 junior developers.
+- Projects list only the five CV projects (Hayya, QEP, Road to Qatar, Norstella, Eclipse AI). The Volopa and Codex case studies stay, now summarised from their CV role bullets.
+- Certifications list only the eight on the CV. The English test results, which the CV does not carry, are gone from the about page, home facts and FAQ; the free slot names the AI-103 certification.
+- The sitemap dates the pages that restate the CV, so crawlers pick up the change.
+
+### Fixed
+- Personal photos are back on the home page and the about page (`SHOW_PHOTOS` on).
+
 ## 2.30.0 - 2026-11-18
 
 ### Added

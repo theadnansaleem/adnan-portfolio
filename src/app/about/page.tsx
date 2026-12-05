@@ -23,7 +23,7 @@ const FACTS = [
   ['Time zone', 'Pakistan Standard Time, UTC+5'],
   ['Studied', `${education[0].title}, ${education[0].issuer}`],
   ['Also studied', `${education[1].title}, ${education[1].issuer}`],
-  ['English', 'CEFR C1, Oxford ELLT'],
+  ['Certified', 'Microsoft Azure AI (AI-103)'],
   ['Relocation', 'Open to it'],
 ];
 
@@ -31,11 +31,10 @@ const FACTS = [
 const QUESTIONS = [
   ['Where are you based?', 'Lahore, Pakistan. I studied in Karachi, and my teams have been in Doha, London, Canada, Bavaria and Palo Alto.'],
   ['Would you move for the right thing?', 'Yes. I am open to relocation, and the Arabic version of this site is there for the Gulf.'],
-  ['How is your English?', 'CEFR C1 on the Oxford ELLT, and five years of daily work with US, UK and German teams.'],
   ['What did you study?', `${education[0].title} at ${education[0].issuer} in Karachi, then a ${education[1].title} from ${education[1].issuer} in London, finished in April 2025 while working full time.`],
-  ['What do you build with?', 'React, Next.js and Angular on the front end, and Node.js, C#, .NET and AWS behind it. Seven years of it, for government, fintech and cybersecurity clients.'],
+  ['What do you build with?', 'React, Next.js and Angular on the front end, and Node.js, C#, .NET and AWS behind it. 8+ years of it, for government, fintech and cybersecurity clients.'],
   ['Are you available?', `${profile.availability}, and open to relocation.`],
-  ['What are you like to work with?', 'I lead code reviews and have mentored 27 junior developers.'],
+  ['What are you like to work with?', 'I lead code reviews and have mentored 7 junior developers.'],
   ['What is the quickest way to reach you?', `Email ${profile.email}, or message me on LinkedIn.`],
 ];
 

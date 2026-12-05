@@ -1,5 +1,5 @@
 // Off switch for every photo of Adnan on the site (hero portraits, home photo row, about scrapbook). Flip back to true to restore.
-export const SHOW_PHOTOS = false;
+export const SHOW_PHOTOS = true;
 
 export interface Moment { file: string; height: number; alt: string; note: string }
 

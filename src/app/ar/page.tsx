@@ -7,7 +7,7 @@ import { pageJsonLd } from '@/lib/seo';
 
 const TITLE = 'محمد عدنان سليم | مهندس برمجيات أول Full-Stack';
 const DESCRIPTION =
-  'مهندس برمجيات أول بخبرة سبع سنوات في بناء منصات مؤسسية لجهات حكومية وشركات تقنية مالية وأمن سيبراني، متاح فورًا ومنفتح على الانتقال إلى دول الخليج.';
+  'مهندس برمجيات أول بخبرة تزيد على ثماني سنوات في بناء منصات مؤسسية لجهات حكومية وشركات تقنية مالية وأمن سيبراني، متاح فورًا ومنفتح على الانتقال إلى دول الخليج.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -21,7 +21,7 @@ const STAT_LABELS: Record<string, string> = {
   'Years of Experience': 'سنوات من الخبرة',
   'Years Fully Remote': 'سنوات عمل عن بُعد بالكامل',
   'Government Entities Served': 'جهات حكومية',
-  'Junior Developers Mentored': 'مطوّرًا مبتدئًا تم إرشادهم',
+  'Junior Developers Mentored': 'مطوّرين مبتدئين تم إرشادهم',
 };
 const ROLES: Record<string, string> = {
   'Senior Full-Stack Developer': 'مطوّر Full-Stack أول',
@@ -57,7 +57,7 @@ export default function ArabicPage() {
           <p className="hx-cap"><b>النسخة العربية</b> متاح فورًا · منفتح على الانتقال</p>
           <h1>محمد عدنان سليم<br /><em>مهندس برمجيات أول</em></h1>
           <p>
-            سبع سنوات في بناء منصات مؤسسية لجهات حكومية وشركات تقنية مالية وأمن سيبراني.
+            أكثر من ثماني سنوات في بناء منصات مؤسسية لجهات حكومية وشركات تقنية مالية وأمن سيبراني.
             الواجهات الأمامية باستخدام <span dir="ltr">React</span> و <span dir="ltr">Next.js</span> و <span dir="ltr">Angular</span>،
             والواجهات الخلفية باستخدام <span dir="ltr">Node.js</span> و <span dir="ltr">C#</span> و <span dir="ltr">.NET</span> و <span dir="ltr">AWS</span>.
           </p>

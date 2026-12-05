@@ -420,7 +420,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
         </div>
         <div className="hx-hero-right">
           <p className="hx-lede">
-            7 years building enterprise platforms for government, fintech and cybersecurity clients.
+            8+ years building enterprise platforms for government, fintech and cybersecurity clients.
             React, Next.js and Angular up front. Node.js, C#, .NET and AWS behind.
           </p>
           <div className="hx-actions">
@@ -535,7 +535,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
       <section className="hx-section hx-exp" id="experience">
         <header className="hx-head hx-rv">
           <p className="hx-cap"><b>03</b> Experience</p>
-          <h2><Roll parts={[['Seven years,'], ['six', true], ['teams']]} /></h2>
+          <h2><Roll parts={[['8+ years,'], ['six', true], ['teams']]} /></h2>
           <p>{profile.summary[2]}</p>
         </header>
         <Clocks onPick={(index) => window.dispatchEvent(new CustomEvent('hx:role', { detail: index }))} />
@@ -605,8 +605,8 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
           <div><dt className="hx-cap">Home</dt><dd>Lahore, Pakistan</dd></div>
           <div><dt className="hx-cap">Education</dt><dd>{education[0].title}, {education[0].issuer}</dd></div>
           <div><dt className="hx-cap">Also studied</dt><dd>{education[1].title}</dd></div>
-          <div><dt className="hx-cap">English</dt><dd>CEFR C1, Oxford ELLT</dd></div>
-          <div><dt className="hx-cap">Mentoring</dt><dd>27 junior developers</dd></div>
+          <div><dt className="hx-cap">Certified</dt><dd>Microsoft Azure AI (AI-103)</dd></div>
+          <div><dt className="hx-cap">Mentoring</dt><dd>7 junior developers</dd></div>
           <div><dt className="hx-cap">Relocation</dt><dd>Open to it</dd></div>
         </dl>
         <p className="hx-more hx-rv"><Link className="hx-pill hx-mag" href="/about">More about me ↘</Link></p>

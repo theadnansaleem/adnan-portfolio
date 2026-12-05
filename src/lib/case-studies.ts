@@ -69,11 +69,12 @@ export const caseStudies: CaseStudy[] = [
     metaTitle: "react-window virtualization on a fintech platform",
     description:
       "Volopa payments and card platform: react-window virtualization on 20,000+ row tables, code splitting, and WCAG 2.1 work for customers in 180+ countries.",
-    summary: project("Volopa Financial Services").description,
-    highlights: pick(VOLOPA, /./),
-    stack: project("Volopa Financial Services").tags,
-    live: project("Volopa Financial Services").href,
-    image: project("Volopa Financial Services").image,
+    // No project card for this role on the CV, so the opening CV bullet is the summary.
+    summary: pick(VOLOPA, /Shipped production features/)[0],
+    highlights: pick(VOLOPA, /Optimized|Introduced|Refactored/),
+    stack: job(VOLOPA).tags,
+    live: "https://volopa.com",
+    image: "/projects/volopa-blurred.png",
     ...role(VOLOPA),
   },
   {
@@ -94,11 +95,12 @@ export const caseStudies: CaseStudy[] = [
     metaTitle: "Vehicle cybersecurity platform: React, .NET, RBAC",
     description:
       "Codex assesses attack surfaces across 60M+ lines of vehicle software: real-time React dashboards over WebSockets, a Blazor Server module, and 4-tier RBAC.",
-    summary: project("Codex: Cybersecurity Platform").description,
-    highlights: pick(PRIMARY_TARGET, /./),
+    // No project card for this role on the CV, so the opening CV bullet is the summary.
+    summary: pick(PRIMARY_TARGET, /Maintained React/)[0],
+    highlights: pick(PRIMARY_TARGET, /Engineered|Created|Developed|Secured/),
     stack: job(PRIMARY_TARGET).tags,
-    live: project("Codex: Cybersecurity Platform").href,
-    image: project("Codex: Cybersecurity Platform").image,
+    live: "https://primary-target.com/",
+    image: "/projects/codex.png",
     ...role(PRIMARY_TARGET),
   },
   {
