@@ -148,7 +148,7 @@ body:has(.hx) { cursor: auto; }
 .hx-hero-right { justify-self: end; max-width: 340px; animation-delay: 1.45s; }
 .hx-hero-left { max-width: 420px; }
 .hx-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--pill); font-size: 13px; font-weight: 500; white-space: nowrap; }
-.hx-badge span { width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 0 rgba(47, 191, 113, 0.6); animation: hx-pulse 2s infinite; }
+.hx-badge span { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 0 rgba(47, 191, 113, 0.6); animation: hx-pulse 2s infinite; }
 @keyframes hx-pulse { 70% { box-shadow: 0 0 0 9px rgba(47, 191, 113, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 191, 113, 0); } }
 .hx-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.3vw, 70px); line-height: 0.95; letter-spacing: -0.015em; margin: 18px 0 0; }
 .hx-hero h1 em { white-space: nowrap; }
@@ -275,6 +275,7 @@ body:has(.hx) { cursor: auto; }
 }
 @media (max-width: 760px) {
   .hx-cv { display: none; }
+  .hx-badge { white-space: normal; }
   /* Phone: name and portrait fill the top, the copy follows underneath */
   .hx-giant { top: 84px; font-size: 21vw; }
   .hx-portrait { --size: min(100vw, 56svh); top: calc(62svh - var(--size)); }

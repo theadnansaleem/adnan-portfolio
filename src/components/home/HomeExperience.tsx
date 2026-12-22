@@ -411,7 +411,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
       {/* ── Intro: the face, the title, and the actions a recruiter needs ── */}
       <section className="hx-hero" id="home">
         <div className="hx-hero-left">
-          <p className="hx-badge"><span aria-hidden="true" />{profile.availability} · Open to relocation</p>
+          <p className="hx-badge"><span aria-hidden="true" />{profile.availability} · Open to remote senior frontend roles</p>
           <a className="hx-badge hx-badge-cert" href={certifications[0].href} target="_blank" rel="noopener noreferrer"><MicrosoftMark /> Microsoft Certified · Azure AI Apps and Agents Developer</a>
           <h1>
             <span className="hx-name">{profile.name}</span>{' '}
@@ -420,8 +420,8 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
         </div>
         <div className="hx-hero-right">
           <p className="hx-lede">
-            8+ years building enterprise platforms for government, fintech and cybersecurity clients.
-            React, Next.js and Angular up front. Node.js, C#, .NET and AWS behind.
+            8 years of React, Microsoft Certified in Azure AI (AI-103). Enterprise platforms for government,
+            fintech and cybersecurity clients: React, Next.js and Angular up front, Node.js, C#, .NET and AWS behind.
           </p>
           <div className="hx-actions">
             <a className="hx-pill is-solid is-big hx-mag" href={profile.resume} target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>
@@ -476,7 +476,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
             <li className="hx-rail-head hx-rv">
               <p className="hx-cap"><b>02</b> Selected work</p>
               <h2><Roll parts={[['Platforms in'], ['production', true]]} /></h2>
-              <p>Six platforms I shipped features on. Keep scrolling.</p>
+              <p>Five platforms I shipped features on, and one I am building. Keep scrolling.</p>
             </li>
             {FEATURED.map((p) => {
               const href = projectLink(p);
@@ -489,7 +489,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
                     </button>
                   )}
                   <div className="hx-card-body">
-                    <span className="hx-cap">{p.number} · {p.caseStudy ? 'Case study' : 'Project'}</span>
+                    <span className="hx-cap">{p.number} · {p.status ?? (p.caseStudy ? 'Case study' : 'Project')}</span>
                     <h3>{p.title}</h3>
                     <p>{p.description}</p>
                     <ul className="hx-tags">{p.tags.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}</ul>
@@ -503,7 +503,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
       </section>
 
       <section className="hx-section hx-after-rail">
-        <ul className="hx-rows hx-card hx-rv">
+        {MORE.length > 0 && <ul className="hx-rows hx-card hx-rv">
           {MORE.map((p) => {
             const href = projectLink(p);
             return (
@@ -516,7 +516,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
               </li>
             );
           })}
-        </ul>
+        </ul>}
         <p className="hx-more hx-rv"><Link className="hx-pill hx-mag" href="/work">All case studies ↘</Link></p>
       </section>
 

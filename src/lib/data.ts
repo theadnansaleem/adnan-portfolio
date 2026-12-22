@@ -1,11 +1,12 @@
 import type { Job, Project, SkillCategory, Stat, Credential } from '@/types';
 
-// Mirrors the CV (public/Adnan-Saleem-Resume.pdf, December 2026). Change the CV first, then this file.
+// Mirrors the CV (public/Adnan-Saleem-Resume.pdf, 22 December 2026). The one exception is the
+// First Frame project, which is not on the CV yet. Change the CV first, then this file.
 
 export const profile = {
     name: "M. Adnan Saleem",
     alternateNames: ["Muhammad Adnan Saleem", "Adnan Saleem"],
-    headline: "Senior Full Stack Engineer | React | Next.js | Angular | TypeScript | Node.js | .NET | Azure AI Certified (AI-103)",
+    headline: "Senior Full Stack Engineer | 8 Years React | Azure AI Apps and Agents Developer Associate (AI-103) | Node.js | .NET",
     jobTitle: "Senior Full-Stack Software Engineer",
     location: "Lahore, Pakistan (Open to Relocation)",
     availability: "Available Immediately",
@@ -21,8 +22,8 @@ export const profile = {
     booking: "https://calendly.com/heyadnansaleem/30min",
     // The CV summary, split into paragraphs; only the name was added to the opening sentence.
     summary: [
-        "M. Adnan Saleem is a senior full-stack software engineer with 8+ years of enterprise experience, including 8 years on Amazon Web Services (AWS). Builds React, Next.js, and Angular frontends in TypeScript and Node.js, C#, .NET 6/8, and ASP.NET Core backends for government, fintech, and cybersecurity clients.",
-        "Rearchitected a monolith into micro frontends (Module Federation), cutting release cycles by ~40%, and designed .NET domain layers with Entity Framework Core, DDD, and CQRS. Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103), building generative and agentic AI on Microsoft Foundry.",
+        "M. Adnan Saleem is a senior full-stack software engineer with 8 years of React and Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103), plus 8 years on Amazon Web Services (AWS). Builds React, Next.js, and Angular frontends in TypeScript and Node.js, C#, .NET 6/8, and ASP.NET Core backends for government, fintech, and cybersecurity clients.",
+        "Rearchitected a monolith into micro frontends (Module Federation), cutting release cycles by ~40%, and designed .NET domain layers with Entity Framework Core, DDD, and CQRS. Builds generative and agentic AI on Microsoft Foundry.",
         "Leads code reviews and mentors engineers; five years fully remote with US, UK, and German teams.",
     ],
 };
@@ -30,7 +31,7 @@ export const profile = {
 export const jobs: Job[] = [
     {
         id: 1,
-        period: "Oct 2025 - Aug 2026",
+        period: "Oct 2025 - Oct 2026",
         company: "Supreme Committee for Delivery & Legacy",
         role: "Senior Full-Stack Developer",
         location: "Doha, Qatar",
@@ -175,6 +176,17 @@ export const projects: Project[] = [
         gradient: "linear-gradient(135deg, #0f0f1f 0%, #1a1a3f 50%, #0a0a1a 100%)",
         href: "https://eclipse-ai.com",
         image: "/projects/eclipse.png"
+    },
+    {
+        // Not deployed yet: no link and no screenshot until it has a public URL.
+        id: 6,
+        number: "06",
+        featured: false,
+        status: "In progress",
+        title: "First Frame",
+        description: "Paste a site URL, get a frontend audit (speed, Core Web Vitals, accessibility) with causes and fixes explained by an Azure AI agent.",
+        tags: ["Next.js", "React", "TypeScript", "Azure AI"],
+        gradient: "linear-gradient(135deg, #0a1a20 0%, #0d3045 50%, #050f18 100%)"
     },
 ];
 

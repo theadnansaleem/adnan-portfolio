@@ -7,6 +7,19 @@ The version lives in `package.json` and in git tags (`v2.0.0`); it is not shown 
 Release with `npm version patch`, `npm version minor` or `npm version major`.
 That bumps `package.json`, commits, and tags in one step.
 
+## 2.31.0 - 2026-12-22
+
+### Added
+- First Frame, the frontend audit app in progress, has a slot in Selected work marked "In progress", with no link or screenshot until it is public.
+
+### Changed
+- Resume download, headline and summary match the 22 December CV: 8 years of React and the AI-103 certification lead. The Supreme Committee role ends Oct 2026.
+- The hero says "Open to remote senior frontend roles"; relocation is still stated in the facts row and the contact section.
+
+### Fixed
+- The home page no longer renders an empty card under the project rail when every project fits in the rail.
+- Project counts in the rail intro and the terminal no longer name six and twelve platforms.
+
 ## 2.30.1 - 2026-12-05
 
 ### Changed
