@@ -134,8 +134,13 @@ export default function MigrationEstimator() {
         <div className="hx-actions">
           <a
             className="hx-pill is-solid"
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('FoxPro migration estimate')}&body=${encodeURIComponent(summary)}`}
-            onClick={() => trackPortfolioAction('email', 'estimator')}
+            href={`mailto:${profile.email}`}
+            // The figures join the link only on click, so a session recorder never finds them in the page
+            onClick={(e) => {
+              e.preventDefault();
+              trackPortfolioAction('email', 'estimator');
+              window.location.assign(`mailto:${profile.email}?subject=${encodeURIComponent('FoxPro migration estimate')}&body=${encodeURIComponent(summary)}`);
+            }}
           >
             Email me this scope
           </a>

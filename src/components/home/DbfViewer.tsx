@@ -200,6 +200,7 @@ export default function DbfViewer() {
             <button type="button" className="hx-pill is-solid" onClick={exportCsv}>Download CSV</button>
             <label><input type="checkbox" checked={withDeleted} onChange={(e) => setWithDeleted(e.target.checked)} /> Include rows flagged as deleted</label>
           </div>
+          <p className="hx-demo-note">Values are exported unchanged, so a cell that starts with =, +, - or @ can run as a formula in a spreadsheet. If you do not trust the table, import the CSV as text.</p>
           <div className="hx-demo-bar" role="group" aria-label="Database for the CREATE TABLE statement">
             {([['sqlserver', 'SQL Server'], ['postgresql', 'PostgreSQL']] as const).map(([id, label]) => (
               <button key={id} type="button" className={`hx-pill${dialect === id ? ' is-solid' : ''}`} aria-pressed={dialect === id} onClick={() => setDialect(id)}>{label}</button>
