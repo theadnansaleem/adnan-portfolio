@@ -8,7 +8,7 @@ import { trackPortfolioAction } from '@/lib/analytics';
 const HELP = [
   'whoami        who is this',
   'experience    six roles, newest first',
-  'projects      twelve platforms',
+  'projects      selected work',
   'skills [x]    the stack; try "skills cloud"',
   'stats         the short version',
   'contact       how to reach me',

@@ -14,9 +14,10 @@ The site is statically generated with the Next.js App Router. Every page is buil
 | `/lab` | Live demos: table virtualization, a real-time dashboard, tiered data redaction, error boundaries and Core Web Vitals |
 | `/hire` | Facts for recruiters, and a fit check that compares a pasted job description with the CV without leaving the browser |
 | `/frontend-developer`, `/dotnet-developer`, `/ai-engineer`, `/azure-developer`, `/visual-foxpro-migration` | The CV bullets, skills, case studies and articles that belong to one role |
+| `/dbf-viewer`, `/foxpro-migration-estimator` | Free FoxPro tools that run in the browser; the opened files are not uploaded |
 | `/about`, `/certifications`, `/ar` | Background, credentials with issuer links, and an Arabic version |
 
-A command palette (Cmd+K or Ctrl+K) searches every page, case study and article.
+A command palette (Cmd+K or Ctrl+K) searches every page, case study, article and tool.
 
 ## How it is put together
 

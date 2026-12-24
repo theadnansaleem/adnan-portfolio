@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageFrame from './PageFrame';
+import QuickAnswers from './QuickAnswers';
 import { profile } from '@/lib/data';
 import { roleArticles, roleEvidence, roleSkills, roleStudies, type Role } from '@/lib/roles';
 import { faqJsonLd, pageJsonLd, pageTitle } from '@/lib/seo';
@@ -119,14 +120,7 @@ export default function RolePage({ role, children }: { role: Role; children?: Re
             <p className="hx-cap"><b>{written.length > 0 ? '05' : '04'}</b> Quick answers</p>
             <h2>Asked before you ask</h2>
           </div>
-          <div className="hx-qa hx-card">
-            {role.faq.map(([question, answer], i) => (
-              <details key={question} open={i === 0}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
+          <QuickAnswers faq={role.faq} />
         </section>
       )}
 

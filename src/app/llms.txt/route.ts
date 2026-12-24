@@ -1,6 +1,7 @@
 import { articles } from '@/lib/articles';
 import { caseStudies } from '@/lib/case-studies';
 import { certifications, profile } from '@/lib/data';
+import { tools } from '@/lib/tools';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +24,7 @@ export function GET() {
     link('AI engineer: LLM integration, agent harness and evaluation tooling', '/ai-engineer'),
     link('Azure developer: Azure Functions, App Service and Azure OpenAI', '/azure-developer'),
     link('Visual FoxPro migration: a FoxPro system moved to C#, .NET and SQL Server, with the guides written from it', '/visual-foxpro-migration'),
+    ...Object.values(tools).map((tool) => link(`${tool.name} (free tool): ${tool.description}`, tool.path)),
     link('Certifications, with links to each issuer record', '/certifications'),
     link('Arabic version', '/ar'),
     link('CV (PDF)', profile.resume),

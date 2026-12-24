@@ -20,8 +20,10 @@ const verifiable = certifications.filter((cert) => cert.href).length;
 // Every answer restates the list above it
 const FAQ = [
   ['Which Microsoft certification do you hold?', `${certifications[0].title}, earned in ${certifications[0].meta}. The link on its card opens Microsoft's own record of it.`],
-  ['Can these certifications be verified?', `${verifiable} of the ${certifications.length} link to the issuer's public record. The others have no public record page.`],
-  ['What did you study?', education.map((item) => `${item.title} at ${item.issuer}`).join(', and a ') + '.'],
+  ['Can these certifications be verified?', verifiable === certifications.length
+    ? `All ${verifiable} link to the issuer's public record.`
+    : `${verifiable} of the ${certifications.length} link to the issuer's public record. The others have no public record page.`],
+  ['What did you study?', education.map((item) => `${item.title} at ${item.issuer}`).join(', and a ').replace(/\.?$/, '.')],
 ];
 
 export default function CertificationsPage() {

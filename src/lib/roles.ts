@@ -38,7 +38,9 @@ export const roles = {
     studies: ['visual-foxpro-to-dotnet-migration'],
     articles: [
       'visual-foxpro-to-dotnet-migration-guide',
+      'visual-foxpro-to-csharp-converter-tools',
       'visual-foxpro-to-sql-server-data-migration',
+      'convert-dbf-to-csv-parquet-postgresql',
       'visual-foxpro-reports-to-blazor-dotnet',
       'visual-foxpro-forms-to-blazor',
       'entity-framework-core-stored-procedures-sql-server',
@@ -91,6 +93,7 @@ export const roles = {
     skillGroups: ['Backend & APIs', 'Databases', 'Architecture & Performance', 'Cloud & DevOps'],
     articles: [
       'visual-foxpro-to-dotnet-migration-guide',
+      'visual-foxpro-to-csharp-converter-tools',
       'visual-foxpro-to-sql-server-data-migration',
       'visual-foxpro-reports-to-blazor-dotnet',
       'visual-foxpro-forms-to-blazor',

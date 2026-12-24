@@ -147,6 +147,8 @@ export default function PageFrame({ children }: { children: React.ReactNode }) {
           <Link href="/ai-engineer">AI engineer</Link>
           <Link href="/azure-developer">Azure developer</Link>
           <Link href="/visual-foxpro-migration">FoxPro migration</Link>
+          <Link href="/dbf-viewer">DBF viewer</Link>
+          <Link href="/foxpro-migration-estimator">Migration estimator</Link>
         </nav>
       </footer>
       <CommandPalette />

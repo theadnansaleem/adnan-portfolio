@@ -2,6 +2,7 @@ import { Children, cloneElement, isValidElement, type ComponentType, type ReactE
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageFrame from './PageFrame';
+import QuickAnswers from './QuickAnswers';
 import { RoleLinks } from './RolePage';
 import ShareArticle from './ShareArticle';
 import VirtualRows from './lab/VirtualRows';
@@ -77,6 +78,8 @@ export default function ArticlePage({ article: a, children }: { article: Article
   // Every plain-text h2 in the body gets an id, so the contents list and search results can link to it
   const contents: [string, string][] = [];
   const body = Children.map(children, (child) => {
+    // Wide code scrolls sideways, so it has to be reachable from the keyboard
+    if (isValidElement(child) && child.type === 'pre') return cloneElement(child as ReactElement<{ tabIndex?: number }>, { tabIndex: 0 });
     if (!isValidElement(child) || child.type !== 'h2') return child;
     const h2 = child as ReactElement<{ children?: unknown; id?: string }>;
     if (typeof h2.props.children !== 'string') return child;
@@ -129,14 +132,7 @@ export default function ArticlePage({ article: a, children }: { article: Article
               <p className="hx-cap">Quick answers</p>
               <h2>The short version</h2>
             </div>
-            <div className="hx-qa hx-card">
-              {a.faq.map(([question, answer], i) => (
-                <details key={question} open={i === 0}>
-                  <summary>{question}</summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
+            <QuickAnswers faq={a.faq} />
           </section>
         )}
         <section className="hx-lab">

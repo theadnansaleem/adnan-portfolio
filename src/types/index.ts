@@ -20,6 +20,8 @@ export interface Project {
     href?: string;
     image?: string;
     caseStudy?: string;
+    /** Replaces the "Project" label, e.g. "In progress" for work that is not live yet. */
+    status?: string;
 }
 
 export interface SkillCategory {

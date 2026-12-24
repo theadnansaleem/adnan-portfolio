@@ -87,7 +87,7 @@ const jsonLd = {
       jobTitle: profile.jobTitle,
       description: profile.summary[0],
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/opengraph-image`,
+      image: `${SITE_URL}/me/m/skyline.webp`,
       email: `mailto:${profile.email}`,
       sameAs: [profile.linkedin, profile.github, profile.x, profile.facebook, profile.instagram],
       knowsLanguage: 'en',

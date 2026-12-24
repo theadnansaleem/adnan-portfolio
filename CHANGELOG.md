@@ -7,6 +7,40 @@ The version lives in `package.json` and in git tags (`v2.0.0`); it is not shown 
 Release with `npm version patch`, `npm version minor` or `npm version major`.
 That bumps `package.json`, commits, and tags in one step.
 
+## 2.32.0 - 2026-12-24
+
+### Added
+- DBF viewer at `/dbf-viewer`: opens a FoxPro table and its memo file in the browser, previews rows, exports CSV and writes a `CREATE TABLE` script. Files are not uploaded.
+- FoxPro migration estimator at `/foxpro-migration-estimator`: hours, duration and cost from assumptions the visitor sets.
+- Article: FoxPro to C# converter: tools, limits and how to choose.
+- Article: Convert DBF to CSV, Parquet and PostgreSQL without FoxPro.
+- The virtualization article covers a million rows (browser height limits, scaled scrolling), and the state management article covers Zustand with TanStack Query.
+
+### Changed
+- The command palette loads its search index on first open instead of on every page.
+- Home page portraits load one ahead of the one showing, not all at once, and the first one no longer waits for its entrance animation.
+- Portrait, project and AI images are cached for a day.
+- Page dates on the home page and in the sitemap come from one `CV_UPDATED` value, not the build time.
+- The Person structured data uses a photo instead of the share card.
+
+### Fixed
+- The Arabic page no longer shifts when its web font arrives.
+- The certifications FAQ no longer mentions "the others" when every certificate has a public record.
+- The LinkedIn share link has an accessible name that matches its visible text.
+
+## 2.31.0 - 2026-12-22
+
+### Added
+- First Frame, the frontend audit app in progress, has a slot in Selected work marked "In progress", with no link or screenshot until it is public.
+
+### Changed
+- Resume download, headline and summary match the 22 December CV: 8 years of React and the AI-103 certification lead. The Supreme Committee role ends Oct 2026.
+- The hero says "Open to remote senior frontend roles"; relocation is still stated in the facts row and the contact section.
+
+### Fixed
+- The home page no longer renders an empty card under the project rail when every project fits in the rail.
+- Project counts in the rail intro and the terminal no longer name six and twelve platforms.
+
 ## 2.30.1 - 2026-12-05
 
 ### Changed

@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { profile } from "@/lib/data";
+import { CV_UPDATED, profile } from "@/lib/data";
 import { articles } from "@/lib/articles";
 import { caseStudies } from "@/lib/case-studies";
+import { tools } from "@/lib/tools";
 
 // Section anchors are not separate URLs. Use reviewed content dates for lastModified,
 // rather than a timestamp that changes on every build.
-// The pages that restate the CV change when it does; bump this with every CV update.
-const CV_UPDATED = new Date("2026-12-05");
+// Bump when a tool page changes in substance.
+const TOOLS_UPDATED = "2026-12-24";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const newest = articles.map((a) => a.updated ?? a.published).sort().at(-1);
@@ -42,6 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CV_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...Object.values(tools).map((tool) => ({
+      url: profile.url + tool.path,
+      lastModified: new Date(TOOLS_UPDATED),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
     })),
     ...articles.map((a) => ({
       url: `${profile.url}/articles/${a.slug}`,

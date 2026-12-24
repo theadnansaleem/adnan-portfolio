@@ -180,7 +180,8 @@ export default function Page() {
 
       <h2>What I would tell someone starting</h2>
       <ul>
-        <li>Budget more time for understanding than for coding. The rewrite is the easy half.</li>
+        <li>Budget more time for understanding than for coding. The rewrite is the easy half. The <Link href="/foxpro-migration-estimator">migration estimator</Link> gives you a first range to argue with.</li>
+        <li>Tempted to automate it? Read <Link href="/articles/visual-foxpro-to-csharp-converter-tools">what FoxPro to C# converters can and cannot do</Link> and test one on your worst form first.</li>
         <li>Keep a written log of every rule you find and every decision you make. It becomes the specification the old system never had.</li>
         <li>Do not improve behaviour while migrating it. Match first, then change, so a difference always means a bug.</li>
       </ul>
