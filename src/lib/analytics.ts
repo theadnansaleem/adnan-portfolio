@@ -1,5 +1,5 @@
 export type PortfolioAction = 'cv' | 'email' | 'booking' | 'linkedin';
-type ActionSource = 'link' | 'fit_results' | 'command_palette' | 'terminal';
+type ActionSource = 'link' | 'fit_results' | 'command_palette' | 'terminal' | 'estimator';
 
 declare global {
   interface Window {

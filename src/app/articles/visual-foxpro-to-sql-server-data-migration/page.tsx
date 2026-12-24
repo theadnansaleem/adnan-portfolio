@@ -174,7 +174,7 @@ export default function Page() {
         </table>
       </div>
       <p>
-        Three rows deserve a second look. Numeric widths count characters: a <code>Numeric(12,2)</code> field is twelve characters wide including the decimal point and any minus sign, so <code>decimal(12,2)</code> holds everything it could contain. Currency is exact to four places, and <code>decimal(19,4)</code> keeps that without inviting the rounding behaviour of <code>money</code>. And an empty date is the trap that bites every time: it compares equal to <code>CTOD(&apos;&apos;)</code>, it is not null, and the old code probably tested for it with <code>EMPTY()</code>. If you load it as a real date you get 1900 or 1899 placeholders scattered through reports.
+        Three rows deserve a second look. Numeric widths count characters: a <code>Numeric(12,2)</code> field is twelve characters wide including the decimal point and any minus sign, so <code>decimal(12,2)</code> holds every value in the declared format. FoxPro can also squeeze a larger number in by giving up decimal places, so check the largest values before you load. Currency is exact to four places, and <code>decimal(19,4)</code> keeps that without inviting the rounding behaviour of <code>money</code>. And an empty date is the trap that bites every time: it compares equal to <code>CTOD(&apos;&apos;)</code>, it is not null, and the old code probably tested for it with <code>EMPTY()</code>. If you load it as a real date you get 1900 or 1899 placeholders scattered through reports.
       </p>
 
       <h2>Read the tables: the OLE DB provider or a text export</h2>
@@ -267,7 +267,7 @@ export default function Page() {
       </p>
       <pre><code>{ORPHANS}</code></pre>
       <p>
-        Do not add the constraint <code>WITH NOCHECK</code> to make the load pass. Microsoft&apos;s documentation says plainly that it is not recommended: the existing violations stay, later updates to those rows fail, and the query optimizer ignores a constraint it cannot trust. Orphans are a business question, and the usual answers are a placeholder parent row for genuinely unknown references, or exclusion with a list of what was excluded.
+        Do not add the constraint <code>WITH NOCHECK</code> to make the load pass. Microsoft&apos;s documentation says plainly that it is not recommended: the existing violations stay, later updates to those rows fail, and the query optimizer ignores a constraint it cannot trust. Orphans are a business question, and the usual answers are a placeholder parent row for unknown references, or exclusion with a list of what was excluded.
       </p>
       <p>
         Surrogate keys are cheap to add here and expensive later. Give every table an <code>int IDENTITY</code> key, keep the old natural key in a <code>LegacyCode</code> column so reports and people can still find things by it, and resolve child references through the new key in the transform, as the invoice example does.

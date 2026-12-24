@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { hxFonts } from '@/components/home/fonts';
-import { certifications, profile, stats } from '@/lib/data';
+import { CV_UPDATED, certifications, profile, stats } from '@/lib/data';
 import { faqJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const profilePageJsonLd = {
   inLanguage: 'en',
   isPartOf: { '@id': `${profile.url}/#website` },
   mainEntity: { '@id': `${profile.url}/#person` },
-  dateModified: new Date().toISOString(),
+  dateModified: CV_UPDATED.toISOString(),
 };
 
 // Quick answers on the home page, also published as FAQ structured data. Every answer restates the CV.
@@ -40,7 +40,7 @@ export default function Home() {
         }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(FAQ) }} />
-      <HomeExperience faq={FAQ} fontClass={hxFonts} updated={new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })} />
+      <HomeExperience faq={FAQ} fontClass={hxFonts} updated={CV_UPDATED.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })} />
     </>
   );
 }

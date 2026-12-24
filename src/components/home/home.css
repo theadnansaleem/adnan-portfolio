@@ -115,7 +115,6 @@ body:has(.hx) { cursor: auto; }
   -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 86%), linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%);
           mask-image: linear-gradient(180deg, #000 50%, transparent 86%), linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
-  animation: hx-rise 1.2s var(--ease) 1.05s both;
 }
 .hx-portrait img { object-fit: contain; object-position: bottom; }
 /* Portraits swap in place: the next one settles in from slightly large and soft while the last one fades */
@@ -696,6 +695,7 @@ button.hx-shot:hover .hx-shot-cue, button.hx-shot:focus-visible .hx-shot-cue { o
 /* No hover on touch screens: show the arrow at rest so the row still reads as a link */
 @media (hover: none) {
   .hx-go::after { translate: 0 -50%; opacity: 0.6; }
+  .hx-code { display: none; }
 }
 
 /* Text links: colour eases, and the out arrow lifts */
@@ -900,3 +900,36 @@ span.hx-reel-logo { background: var(--card); color: var(--mark); font-family: va
 /* A certificate with a dark version shows the one that matches the theme (dark is the default) */
 .hx img.hx-light-only, [data-theme="light"] .hx img.hx-dark-only { display: none; }
 [data-theme="light"] .hx img.hx-light-only { display: block; }
+
+/* ── Tool pages (/dbf-viewer, /foxpro-migration-estimator) ──────────────── */
+.hx-dbf.is-over { outline: 2px dashed var(--mark); outline-offset: 4px; }
+.hx-dbf h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; margin-top: 10px; }
+.hx-dbf-warn { padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--mark); border-radius: 10px; font-size: 15px; }
+.hx-dbf select, .hx-est input { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--pill); color: inherit; font: inherit; font-size: 15px; }
+.hx-dbf option { background: var(--bg); color: var(--ink); }
+.hx-dbf input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--mark); }
+.hx-dbf .hx-pill:disabled { opacity: 0.45; pointer-events: none; }
+.hx-dbf-table { overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 10px; }
+.hx-dbf-table table { width: 100%; border-collapse: collapse; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hx-dbf-table :is(th, td) { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+.hx-dbf-table thead th { position: sticky; top: 0; background: var(--bg); font-weight: 600; }
+.hx-dbf-table tbody th { color: var(--ink-2); }
+.hx-dbf-table .is-deleted td { text-decoration: line-through; color: var(--ink-2); }
+.hx-dbf-null { color: var(--ink-2); font-style: italic; }
+.hx-dbf-fields summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 6px 0 12px; }
+
+/* The result stays in view while the inputs beside it are edited */
+@media (min-width: 1001px) {
+  .hx-est .hx-fit-in { border-right: 1px solid var(--line); }
+  .hx-est .hx-fit-out { border-left: 0; position: sticky; top: 84px; align-self: start; }
+}
+.hx-est fieldset { border: 0; margin: 0; padding: 0 0 12px; min-width: 0; }
+.hx-est legend { padding: 0 0 6px; }
+.hx-est fieldset > div { display: grid; grid-template-columns: minmax(0, 1fr) 110px; align-items: center; gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hx-est input { width: 100%; text-align: right; }
+.hx-est small { grid-column: 1; color: var(--ink-2); font-size: 13px; line-height: 1.35; }
+.hx-est-big { font-family: var(--serif); font-size: clamp(48px, 5.4vw, 84px); line-height: 1; color: var(--mark); margin: 6px 0 10px; }
+.hx-est-big span { font-size: 0.45em; color: var(--ink-2); }
+.hx-est-bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; font-size: 15px; }
+.hx-est-bars i { grid-column: 1 / -1; height: 6px; min-width: 2px; border-radius: 3px; background: var(--mark); transition: width 0.3s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .hx-est-bars i { transition: none; } }

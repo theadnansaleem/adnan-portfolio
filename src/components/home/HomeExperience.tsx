@@ -109,6 +109,9 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
   const [look, setLook] = useState<(typeof projects)[number] | null>(null);
   const [nudge, setNudge] = useState<'idle' | 'shown' | 'closed'>('idle');
   const [slide, setSlide] = useState(0);
+  // Portraits load one ahead of the furthest one shown, not all at once
+  const [reach, setReach] = useState(0);
+  if (slide > reach) setReach(slide);
   // Picking a portrait by hand stops the rotation
   const [autoplay, setAutoplay] = useState(true);
   const lookRef = useRef<HTMLDialogElement>(null);
@@ -341,7 +344,7 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
       <div className="hx-portrait" ref={portraitRef}>
         {SHOW_PHOTOS && <>
         {/* Only the showing portrait is described; the hidden ones stay silent for screen readers */}
-        {HERO.map(([src, wearing], i) => (
+        {HERO.slice(0, reach + 2).map(([src, wearing], i) => (
           <Image key={src} className={i === slide ? 'is-on' : undefined} src={src} alt={i === slide ? `Portrait of ${profile.name} ${wearing}` : ''} fill priority={i === 0} unoptimized />
         ))}
         {/* The reveal layer takes the showing portrait as both its picture and its silhouette */}
@@ -714,6 +717,8 @@ export default function HomeExperience({ fontClass, updated, faq }: { fontClass:
           <Link href="/ai-engineer">AI engineer</Link>
           <Link href="/azure-developer">Azure developer</Link>
           <Link href="/visual-foxpro-migration">FoxPro migration</Link>
+          <Link href="/dbf-viewer">DBF viewer</Link>
+          <Link href="/foxpro-migration-estimator">Migration estimator</Link>
           <Link href="/ar" lang="ar">العربية</Link>
         </nav>
       </footer>

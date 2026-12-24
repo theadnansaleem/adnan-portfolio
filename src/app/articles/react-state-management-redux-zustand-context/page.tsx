@@ -51,6 +51,25 @@ function RegionPicker() {
   return <RegionSelect value={region} onChange={setRegion} />;
 }`;
 
+const BOTH = `import { keepPreviousData, useQuery } from '@tanstack/react-query';
+
+function OrdersPanel() {
+  // Client state: what the user picked, from the store above
+  const range = useFilters((state) => state.range);
+  const region = useFilters((state) => state.region);
+
+  // Server state: what the API returned for that choice
+  const { data, isPending, isError, isPlaceholderData } = useQuery({
+    queryKey: ['orders', { range, region }],
+    queryFn: () => fetchOrders({ range, region }),
+    placeholderData: keepPreviousData, // show the old rows while the new ones load
+  });
+
+  if (isPending) return <p>Loading</p>;
+  if (isError) return <p>Could not load orders</p>;
+  return <OrderTable rows={data} dimmed={isPlaceholderData} />;
+}`;
+
 const REDUX = `import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -95,13 +114,18 @@ const URL_STATE = `// Inside a component: the URL already is shared state.
 // It survives a reload and can be sent to a colleague.
 const [params, setParams] = useSearchParams();
 const tab = params.get('tab') ?? 'overview';
-const showTab = (next: string) => setParams({ tab: next });`;
+const showTab = (next: string) =>
+  setParams((prev) => {
+    const updated = new URLSearchParams(prev); // keep the other parameters
+    updated.set('tab', next);
+    return updated;
+  });`;
 
 export default function Page() {
   return (
     <ArticlePage article={meta}>
       <p>
-        I have shipped Redux Toolkit on Qatar&apos;s national event platforms and on a generative AI analytics product, and Zustand on a payments platform. None of them was the wrong pick, because each was chosen for the kind of state it held. The question &quot;Redux or Zustand?&quot; usually has a better question underneath it: who owns this state, and who needs to know when it changes?
+        I have worked with Redux Toolkit on Qatar&apos;s national event platforms and on a generative AI analytics product, and with Zustand on a payments platform. The question &quot;Redux or Zustand?&quot; usually has a better question underneath it: who owns this state, and who needs to know when it changes?
       </p>
 
       <h2>Four kinds of state, not one</h2>
@@ -122,7 +146,7 @@ export default function Page() {
       </p>
       <pre><code>{QUERY}</code></pre>
       <p>
-        Its own documentation is clear that it does not replace client state management. It removes the largest share of what used to sit in Redux, and what is left is usually small. If an app already uses Redux Toolkit, RTK Query does the same job inside the same store.
+        <a href="https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state">Its own documentation</a> says it does not replace client state management. It removes the largest share of what used to sit in Redux, and what is left is usually small. If an app already uses Redux Toolkit, RTK Query does the same job inside the same store.
       </p>
 
       <h2>Zustand: shared state with little ceremony</h2>
@@ -131,7 +155,25 @@ export default function Page() {
       </p>
       <pre><code>{ZUSTAND}</code></pre>
       <p>
-        The selector is the part to get right. A selector that builds a new array or object returns a different value every time, so the component re-renders on every store change. In Zustand 5 it can be worse: the library&apos;s migration guide warns that such a selector may cause an infinite loop, which shows up as React&apos;s &quot;Maximum update depth exceeded&quot; error. <code>useShallow</code> compares the contents instead of the reference and fixes both.
+        The selector is the part to get right. A selector that builds a new array or object returns a different value every time, so the component re-renders on every store change. In Zustand 5 it can be worse: <a href="https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5">the library&apos;s migration guide</a> warns that such a selector may cause an infinite loop, which shows up as React&apos;s &quot;Maximum update depth exceeded&quot; error. <code>useShallow</code> compares the contents instead of the reference and fixes both.
+      </p>
+
+      <h2>Zustand vs TanStack Query: use both</h2>
+      <p>
+        They are not competitors. Zustand holds what the user chose, and nothing outside the browser can change it. TanStack Query (still often called React Query) holds a copy of what the server said, which can be out of date the moment it arrives.
+      </p>
+      <p>
+        They meet at the query key. The filter lives in Zustand, the component reads it, and the value goes into the key:
+      </p>
+      <pre><code>{BOTH}</code></pre>
+      <p>
+        There is no effect and no call to refetch. <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-keys">The key acts as a dependency</a>: when <code>region</code> changes, the query looks up a different cache entry and fetches it if it is missing or stale. Go back to the previous region and its rows come from the cache while they are still held there. Leave <code>region</code> out of the key and the list keeps showing the old region after the filter changes.
+      </p>
+      <p>
+        The connection runs one way. Selecting an order follows the same rule: keep its id in Zustand and find the order in the query result, so a refetch updates it everywhere.
+      </p>
+      <p>
+        TanStack Store is the one that does overlap with Zustand: a small client store with selectors, which <a href="https://tanstack.com/store/latest/docs/overview">its documentation</a> describes as mainly the internal state layer of the TanStack libraries, though it also works on its own and has adapters for React, Vue, Solid, Angular, Svelte and others. For a React app I would start with Zustand, which is past 1.0 while TanStack Store is still on 0.x releases, and look at TanStack Store when the same store has to serve more than one framework.
       </p>
 
       <h2>Redux Toolkit: when changes need a paper trail</h2>

@@ -25,10 +25,10 @@ export default function ShareArticle({ url, title }: { url: string; title: strin
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Share "${title}" on LinkedIn (opens in a new tab)`}
+        aria-label={`Share on LinkedIn: ${title} (opens in a new tab)`}
         onClick={() => trackShare('linkedin')}
       >
-        Share on LinkedIn ↗
+        Share on LinkedIn <span aria-hidden="true">↗</span>
       </a>
       <span role="status">{status}</span>
     </div>

@@ -28,6 +28,9 @@ export const profile = {
     ],
 };
 
+/** The pages that restate the CV change when it does; bump this with every CV update. */
+export const CV_UPDATED = new Date("2026-12-22");
+
 export const jobs: Job[] = [
     {
         id: 1,

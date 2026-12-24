@@ -94,6 +94,33 @@ useEffect(() => {
   if (hasMore && !loading && lastVisible >= rows.length - PAGE / 2) loadMore();
 }, [lastVisible, rows.length, hasMore, loading]);`;
 
+const PROBE = `// Run in the console of each browser you support, at each zoom level you care about
+const probe = document.body.appendChild(document.createElement('div'));
+probe.style.cssText = 'position: absolute; height: 100000000px';
+console.log(devicePixelRatio, probe.getBoundingClientRect().height);
+probe.remove();`;
+
+const SCALED = `// ROW, VIEW and OVERSCAN as before
+const MAX_SPACER = 8_000_000; // px, below every cap measured above
+
+function windowAt(scrollTop: number, count: number) {
+  const real = count * ROW;                      // 36,000,000px for a million rows
+  const spacer = Math.min(real, MAX_SPACER);     // the height the browser is given
+  const progress = Math.min(1, Math.max(0, scrollTop / Math.max(1, spacer - VIEW)));
+  const top = progress * Math.max(0, real - VIEW); // where we are in the real list
+
+  const first = Math.max(0, Math.floor(top / ROW) - OVERSCAN);
+  const last = Math.min(count, Math.ceil((top + VIEW) / ROW) + OVERSCAN);
+  return { spacer, first, last, offset: first * ROW - top };
+}
+
+// The rows sit in a sticky box inside the spacer, so the offset stays a few hundred pixels at most
+<div style={{ height: spacer }}>
+  <div style={{ position: 'sticky', top: 0, height: VIEW, overflow: 'hidden' }}>
+    <div style={{ transform: \`translateY(\${offset}px)\` }}>{/* rows first to last */}</div>
+  </div>
+</div>`;
+
 export default function Page() {
   return (
     <ArticlePage article={meta}>
@@ -171,7 +198,7 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
       </p>
       <pre><code>{MARKUP}</code></pre>
       <p>
-        In the demo that turns 20,000 rows of data into roughly two dozen rows in the DOM, whatever the scroll position.
+        In the demo that turns 20,000 rows of data into 18 rows in the DOM at the top of the list, and at most 25 anywhere else.
       </p>
 
       <h2>Where memoization fits</h2>
@@ -193,7 +220,7 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
       </p>
       <pre><code>{DEFERRED}</code></pre>
       <p>
-        If the filter is slow even then, the data set has outgrown the browser and the filtering belongs on the server.
+        <a href="https://react.dev/reference/react/useDeferredValue">React can abandon the deferred render</a> when another key arrives, but it cannot stop halfway through a single filter call. If one pass over the data is slow enough to feel, move the filter to a web worker or the server.
       </p>
 
       <h2>Virtualize or paginate?</h2>
@@ -203,13 +230,47 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
         <li><strong>Do both</strong> when the list is too big to download at once. Fetch pages from the server as the user scrolls and virtualize whatever has arrived.</li>
       </ul>
 
-      <h2>A million rows</h2>
+      <h2>A million rows in a React table</h2>
       <p>
-        Past a few hundred thousand rows the browser is the wrong place for the data, whatever the rendering technique. Downloading it takes longer than anyone will wait, filtering it on the main thread freezes the input, and the memory is paid by every visitor. The pattern that scales is the third option above: the server owns the data and the sort order, the client fetches pages as the user scrolls, and the virtualizer renders whatever has arrived.
+        At a million rows, rendering is no longer the only cost. Every visitor has to download the data, hold it in memory and filter it on the main thread. The pattern that scales is the third option above: the server owns the data and the sort order, the client fetches pages as the user scrolls, and the virtualizer renders whatever has arrived.
       </p>
       <pre><code>{PAGED}</code></pre>
       <p>
         The DOM then holds a few dozen rows whether the total is twenty thousand or twenty million. Show the server&apos;s total count in the header, so the user knows how long the list is, and reset the loaded pages when the filter or sort changes.
+      </p>
+      <p>
+        <strong>The height limit.</strong> Say you want the scrollbar to cover the whole list from the start. A million rows at 36px need a spacer 36,000,000px tall, and browsers do not lay out an element that tall. Asked for 100,000,000px on macOS, each engine gave back:
+      </p>
+      <div className="hx-prose-table" role="region" aria-label="Maximum element height by browser" tabIndex={0}>
+        <table>
+          <caption>Tallest element, in CSS pixels, and the last 36px row it can reach</caption>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Height</th><th scope="col">Rows that fit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chrome 159, device pixel ratio 1</th><td>33,554,428</td><td>932,067</td></tr>
+            <tr><th scope="row">Chrome 159, device pixel ratio 2</th><td>16,777,214</td><td>466,033</td></tr>
+            <tr><th scope="row">WebKit, device pixel ratio 2</th><td>33,554,428</td><td>932,067</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The Chrome figure falls as the pixel ratio rises: 11,184,810 at 3 and 8,388,607 at 4. The WebKit figure matches <a href="https://bugs.webkit.org/show_bug.cgi?id=195158">a WebKit bug about virtual scrolling</a>, closed as won&apos;t fix. Firefox was not measured. In <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1527883">the equivalent Mozilla bug</a>, which is old but still open, the reporter gives a limit of about 17 million pixels and a different failure: past it the height is reset to zero instead of capped. None of these numbers is in a standard, so measure your own:
+      </p>
+      <pre><code>{PROBE}</code></pre>
+      <p>
+        <strong>What breaks.</strong> Where the height is capped, nothing throws. The scrollbar reaches the bottom, <code>scrollTop</code> stops there, and the arithmetic never produces the later rows. On that Chrome at pixel ratio 2, more than half of the million rows cannot be scrolled to. Where the height drops to zero, there is no longer a full-length list to scroll.
+      </p>
+      <p>
+        <strong>The workaround is to scale the scroll position.</strong> Give the browser a spacer it can lay out, read how far down it the user is as a fraction, and apply that fraction to the real height:
+      </p>
+      <pre><code>{SCALED}</code></pre>
+      <p>
+        Checked from 0 to 20 million rows, the first row sits at the top, the last row ends at the bottom edge, and the position never goes backwards in between. The cost is precision. At a million rows each scrolled pixel moves the list 4.5px, so a 100px wheel step passes about twelve rows, a full screen here. At twenty million rows each scrolled pixel moves the list 90px. Beyond a few million rows, add a jump-to or a search and treat the scrollbar as a rough control. Lists short enough to fit are not scaled at all.
+      </p>
+      <p>
+        <strong>Paging, sorting and filtering move together.</strong> If the browser holds only some of the rows, sorting or filtering those gives a wrong answer, not a partial one. Send the sort, the filter and the page to the server in one request. In TanStack Table that means setting <code>manualPagination</code>, <code>manualSorting</code> and <code>manualFiltering</code>, as <a href="https://tanstack.com/table/latest/docs/framework/react/guide/pagination">its pagination guide</a> shows. Sort by something unique, such as date and then id, or rows can repeat or go missing between pages. Large offsets are slow too: <a href="https://www.postgresql.org/docs/current/queries-limit.html">PostgreSQL still computes the rows it skips</a>. Continuing from the last row seen, with an index that matches the sort, avoids that, but it cannot jump to the middle of the list.
+      </p>
+      <p>
+        <strong>Memory.</strong> A million synthetic rows of five short fields, parsed in Node 26, made the point: the JSON was 110 MB and the objects took about 160 MB of heap, before React, a sorted copy or a filtered copy. Fetching pages does not fix this if every page is kept, because a long scroll ends in the same place. Keep the pages around the viewport and drop the rest; TanStack Query&apos;s infinite queries have a <a href="https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries"><code>maxPages</code> option</a> for it.
       </p>
 
       <h2>The same thing with react-window</h2>
@@ -218,7 +279,7 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
       </p>
       <pre><code>{REACT_WINDOW}</code></pre>
       <p>
-        The numbers are the same three as before: the height of the scroll area, the height of a row, and the overscan.
+        The numbers are the same three as before: the height of the scroll area, the height of a row, and the overscan. Version 2 has a different API: <a href="https://github.com/bvaughn/react-window">its <code>List</code> component</a> takes <code>rowComponent</code>, <code>rowCount</code> and <code>rowHeight</code>, so check which version you have installed before copying this.
       </p>
 
       <h2>Variable row heights with TanStack Virtual</h2>
@@ -227,7 +288,7 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
       </p>
       <pre><code>{TANSTACK}</code></pre>
       <p>
-        Three details carry the weight. <code>estimateSize</code> should be close to the largest common height, so positions start near their final values. <code>measureElement</code> on the row&apos;s <code>ref</code>, together with <code>data-index</code>, is what reports the real height back. And <code>getTotalSize()</code> grows and shrinks as measurements arrive, so the scrollbar stays honest. The same hook handles fixed heights, columns and grids, so it is a reasonable default for new work.
+        Three details carry the weight. <code>estimateSize</code> should lean high: <a href="https://tanstack.com/virtual/latest/docs/api/virtualizer">the documentation</a> recommends the largest size you can comfortably expect. <code>measureElement</code> on the row&apos;s <code>ref</code>, together with <code>data-index</code>, is what reports the real height back. And <code>getTotalSize()</code> grows and shrinks as measurements arrive, so the scrollbar follows the real height. The same hook handles fixed heights, columns and grids.
       </p>
 
       <h2>Headers and wide tables</h2>
@@ -246,10 +307,9 @@ npm run start -- --hostname 127.0.0.1 --port 3047`}</code></pre>
 
       <h2>What to watch for</h2>
       <ul>
-        <li><strong>Variable row heights.</strong> The arithmetic above needs a fixed height. For rows that grow, use a library that measures them, as in the <a href="#variable-row-heights-with-tanstack-virtual">TanStack Virtual example</a>.</li>
         <li><strong>Find in page.</strong> The browser&apos;s search cannot see rows that are not in the DOM. Provide your own filter, as the demo does.</li>
         <li><strong>Accessibility.</strong> Tell assistive technology the real size with <code>aria-rowcount</code> and <code>aria-rowindex</code>, and make the scroll area focusable so it can be scrolled from the keyboard.</li>
-        <li><strong>Production use.</strong> For real products use a maintained library such as react-window. It handles the edge cases; the principle is exactly the one above.</li>
+        <li><strong>Production use.</strong> Use a maintained library such as react-window or TanStack Virtual rather than the hand-written version.</li>
       </ul>
     </ArticlePage>
   );

@@ -7,6 +7,27 @@ The version lives in `package.json` and in git tags (`v2.0.0`); it is not shown 
 Release with `npm version patch`, `npm version minor` or `npm version major`.
 That bumps `package.json`, commits, and tags in one step.
 
+## 2.32.0 - 2026-12-24
+
+### Added
+- DBF viewer at `/dbf-viewer`: opens a FoxPro table and its memo file in the browser, previews rows, exports CSV and writes a `CREATE TABLE` script. Files are not uploaded.
+- FoxPro migration estimator at `/foxpro-migration-estimator`: hours, duration and cost from assumptions the visitor sets.
+- Article: FoxPro to C# converter: tools, limits and how to choose.
+- Article: Convert DBF to CSV, Parquet and PostgreSQL without FoxPro.
+- The virtualization article covers a million rows (browser height limits, scaled scrolling), and the state management article covers Zustand with TanStack Query.
+
+### Changed
+- The command palette loads its search index on first open instead of on every page.
+- Home page portraits load one ahead of the one showing, not all at once, and the first one no longer waits for its entrance animation.
+- Portrait, project and AI images are cached for a day.
+- Page dates on the home page and in the sitemap come from one `CV_UPDATED` value, not the build time.
+- The Person structured data uses a photo instead of the share card.
+
+### Fixed
+- The Arabic page no longer shifts when its web font arrives.
+- The certifications FAQ no longer mentions "the others" when every certificate has a public record.
+- The LinkedIn share link has an accessible name that matches its visible text.
+
 ## 2.31.0 - 2026-12-22
 
 ### Added
